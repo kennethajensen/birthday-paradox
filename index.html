@@ -1,1 +1,274 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Birthday paradox calculator</title><style>*{box-sizing:border-box}body{margin:0;background:white;color:#18303a;font:12px/1.3 system-ui,sans-serif}main{width:100%;max-width:520px;margin:0 auto;padding:8px 12px}h1{font-size:19px;margin:0 0 3px}p{margin:4px 0}input[type=number]{font:inherit;width:55px;padding:3px;border:1px solid #aaa;border-radius:4px}input[type=range]{display:block;width:100%;margin:4px 0;accent-color:#087f79}main>div{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}main>div p{margin:3px 0}output{display:block;font-size:25px;font-weight:700;line-height:1.1;color:#087f79}svg{display:block;width:100%;height:155px}button{font:inherit;padding:4px 8px;background:white;border:1px solid #aaa;border-radius:5px;cursor:pointer}details{display:inline-block;margin-left:8px}details[open]{display:block;margin:4px 0}small{font-size:10px;color:#52636b}@media(max-width:360px){main{padding:6px}output{font-size:21px}svg{height:135px}}</style><main><h1>Birthday paradox</h1><p>Probability of at least two or three people sharing a birthday.</p><label for="number">Number of people: </label><input id="number" type="number" min="2" max="300" value="73"><input aria-label="Number of people slider" id="range" type="range" min="2" max="300" value="73"><div style="display:flex;gap:32px;flex-wrap:wrap"><p>At least 2 share a birthday<output id="pair" style="color:#5267a4" aria-live="polite"></output></p><p>At least 3 share a birthday<output id="result" aria-live="polite"></output></p></div><svg id="chart" viewBox="0 0 640 300" preserveAspectRatio="none" role="img" aria-label="Probability versus group size"></svg><p>Possible pairs: <strong id="pairs"></strong> &nbsp; | &nbsp; Possible triplets: <strong id="triplets"></strong> &nbsp; | &nbsp; 50% thresholds (2 / 3): <strong id="threshold"></strong></p><button id="reset">Reset to 73 people</button><details><summary>How it works</summary><p>For two matching birthdays, the calculator subtracts the probability that all birthdays are distinct from one. For three matching birthdays, the calculator tracks the probability of having k paired birthdays and no triple after each person is added. A new person can occupy an unused day or match a singleton. Matching an existing pair creates a triple and is excluded from the complementary probability. The result is one minus the sum of the remaining probabilities.</p></details><p><small>Assumes 365 equally likely birthdays, independent individuals, and no leap days. Four or more people sharing a birthday also qualify. Works offline; no data is collected.</small></p></main><script>const p=[0];let a=[1];for(let i=0;i<300;i++){let b=Array(i+2).fill(0);a.forEach((v,k)=>{b[k]+=v*Math.max(0,365-i+k)/365;b[k+1]+=v*Math.max(0,i-2*k)/365});a=b;p.push(Math.max(0,1-a.reduce((s,v)=>s+v,0)))}const pair=[0];let distinct=1;for(let i=0;i<300;i++){distinct*=1-i/365;pair.push(1-distinct)}const threshold=p.findIndex(v=>v>=.5),$=id=>document.getElementById(id);$('threshold').textContent=pair.findIndex(v=>v>=.5)+' / '+threshold+' people';const X=n=>48+n*1.9,Y=v=>250-v*220;let base='';for(let v of [0,.25,.5,.75,1])base+=`<line x1="48" x2="618" y1="${Y(v)}" y2="${Y(v)}" stroke="#dce4e7"/><text x="40" y="${Y(v)+4}" text-anchor="end" font-size="16">${v*100}%</text>`;for(let n=0;n<=300;n+=50)base+=`<text x="${X(n)}" y="270" text-anchor="middle" font-size="16">${n}</text>`;base+=`<text x="333" y="292" text-anchor="middle" font-size="17">Number of people</text><line x1="48" x2="618" y1="140" y2="140" stroke="#82949a" stroke-dasharray="5 5"/><path d="${p.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#087f79" stroke-width="3"/>`;base+=`<path d="${pair.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#5267a4" stroke-width="3"/>`;function update(n){n=Math.max(2,Math.min(300,Math.round(n)));$('number').value=$('range').value=n;$('pair').textContent=(100*pair[n]).toFixed(4)+'%';$('pairs').textContent=(n*(n-1)/2).toLocaleString();$('result').textContent=(100*p[n]).toFixed(4)+'%';$('triplets').textContent=(n*(n-1)*(n-2)/6).toLocaleString();$('chart').innerHTML=base+`<line x1="${X(n)}" x2="${X(n)}" y1="30" y2="250" stroke="#087f79" stroke-dasharray="4 4"/><circle cx="${X(n)}" cy="${Y(p[n])}" r="6" fill="#087f79" stroke="white" stroke-width="2"/><circle cx="${X(n)}" cy="${Y(pair[n])}" r="6" fill="#5267a4" stroke="white" stroke-width="2"/>`};$('range').oninput=e=>update(+e.target.value);$('number').onchange=e=>update(+e.target.value);$('reset').onclick=()=>update(73);update(73);</script></html>
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Birthday paradox calculator
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+  <style>
+   * {
+     box-sizing: border-box
+   }
+
+   body {
+     margin: 0;
+     background: white;
+     color: #18303a;
+     font: 12px/1.3 Nunito, system-ui, sans-serif
+   }
+
+   main {
+     width: 100%;
+     max-width: 800px;
+     margin: 0 auto;
+     padding: 8px 12px
+   }
+
+   h1 {
+     font-size: 19px;
+     margin: 0 0 3px
+   }
+
+   p {
+     margin: 4px 0
+   }
+
+   input[type=number] {
+     font: inherit;
+     width: 55px;
+     padding: 3px;
+     border: 1px solid #aaa;
+     border-radius: 4px
+   }
+
+   input[type=range] {
+     display: block;
+     width: 100%;
+     margin: 4px 0;
+     accent-color: #087f79
+   }
+
+   main>div {
+     display: grid !important;
+     grid-template-columns: repeat(3, minmax(0, 1fr));
+     gap: 8px !important
+   }
+
+   main>div p {
+     margin: 3px 0
+   }
+
+   output {
+     display: block;
+     font-size: 25px;
+     font-weight: 700;
+     line-height: 1.1;
+     color: #087f79
+   }
+
+   svg {
+     font-family: Nunito, system-ui, sans-serif;
+     display: block;
+     width: 100%;
+     height: 233px
+   }
+
+   button {
+     font: inherit;
+     padding: 4px 8px;
+     background: white;
+     border: 1px solid #aaa;
+     border-radius: 5px;
+     cursor: pointer
+   }
+
+   details {
+     display: inline-block;
+     margin-left: 8px
+   }
+
+   details[open] {
+     display: block;
+     margin: 4px 0
+   }
+
+   small {
+     font-size: 10px;
+     color: #52636b
+   }
+
+   @media(max-width:480px) {
+     output {
+       font-size: 19px
+     }
+
+     main>div {
+       gap: 4px !important
+     }
+   }
+
+   @media(max-width:360px) {
+     main {
+       padding: 6px
+     }
+
+     output {
+       font-size: 16px
+     }
+
+     svg {
+       height: 203px
+     }
+   }
+  </style>
+ </head>
+ <body>
+  <main>
+   <h1>
+    Birthday paradox
+   </h1>
+   <p>
+    Probability of at least two, three or four people sharing a birthday.
+   </p>
+   <label for="number">
+    Number of people:
+   </label>
+   <input id="number" max="300" min="2" type="number" value="73"/>
+   <input aria-label="Number of people slider" id="range" max="300" min="2" type="range" value="73"/>
+   <div style="display:flex;gap:32px;flex-wrap:wrap">
+    <p>
+     At least 2 share a birthday
+     <output aria-live="polite" id="pair" style="color:#5267a4">
+     </output>
+    </p>
+    <p>
+     At least 3 share a birthday
+     <output aria-live="polite" id="result">
+     </output>
+    </p>
+    <p>
+     At least 4 share a birthday
+     <output aria-live="polite" id="quad" style="color:#b66b24">
+     </output>
+    </p>
+   </div>
+   <svg aria-label="Probability versus group size" id="chart" role="img" viewBox="0 0 776 233">
+   </svg>
+   <p>
+    Possible pairs:
+    <strong id="pairs">
+    </strong>
+    &nbsp; | &nbsp; Possible triplets:
+    <strong id="triplets">
+    </strong>
+    &nbsp; | &nbsp; Possible quadruplets:
+    <strong id="quads">
+    </strong>
+    &nbsp; | &nbsp; 50% thresholds (2 / 3 / 4):
+    <strong id="threshold">
+    </strong>
+   </p>
+   <button id="reset">
+    Reset to 73 people
+   </button>
+   <details>
+    <summary>
+     How it works
+    </summary>
+    <p>
+     For two matching birthdays, the calculator subtracts the probability that all birthdays are distinct from one. For three matching birthdays, the calculator tracks the probability of having k paired birthdays and no triple after each person is added. A new person can occupy an unused day or match a singleton. Matching an existing pair creates a triple and is excluded from the complementary probability. For four matching birthdays, the same method tracks days containing two or three birthdays, excluding any transition that creates a fourth. The result is one minus the sum of the remaining probabilities.
+    </p>
+   </details>
+   <p>
+    <small>
+     Assumes 365 equally likely birthdays, independent individuals, and no leap days. Each probability includes larger matching groups. Calculations run locally; Nunito loads from Google Fonts when online.
+    </small>
+   </p>
+  </main>
+  <script>
+   const p = [0];
+   let a = [1];
+   for (let i = 0; i < 300; i++) {
+     let b = Array(i + 2).fill(0);
+     a.forEach((v, k) => {
+       b[k] += v * Math.max(0, 365 - i + k) / 365;
+       b[k + 1] += v * Math.max(0, i - 2 * k) / 365
+     });
+     a = b;
+     p.push(Math.max(0, 1 - a.reduce((s, v) => s + v, 0)))
+   }
+   const quad = [0];
+   let states = new Float64Array(151 * 101);
+   states[0] = 1;
+   for (let i = 0; i < 300; i++) {
+     let next = new Float64Array(states.length),
+       sum = 0;
+     for (let t = 0; t <= Math.floor(i / 3); t++) {
+       for (let d = 0; d <= Math.floor((i - 3 * t) / 2); d++) {
+         let j = d * 101 + t,
+           v = states[j];
+         if (!v) continue;
+         let singles = i - 2 * d - 3 * t,
+           empty = 365 - singles - d - t;
+         next[j] += v * empty / 365;
+         if (singles) next[j + 101] += v * singles / 365;
+         if (d) next[j - 101 + 1] += v * d / 365;
+       }
+     }
+     for (let v of next) sum += v;
+     quad.push(Math.max(0, 1 - sum));
+     states = next;
+   }
+   const pair = [0];
+   let distinct = 1;
+   for (let i = 0; i < 300; i++) {
+     distinct *= 1 - i / 365;
+     pair.push(1 - distinct)
+   }
+   const threshold = p.findIndex(v => v >= .5),
+     $ = id => document.getElementById(id);
+   $('threshold').textContent = pair.findIndex(v => v >= .5) + ' / ' + threshold + ' / ' + quad.findIndex(v => v >= .5) + ' people';
+   let X, Y, base;
+
+   function layout() {
+     const w = $('chart').clientWidth || 776,
+       h = $('chart').clientHeight || 233;
+     $('chart').setAttribute('viewBox', `0 0 ${w} ${h}`);
+     X = n => 42 + n * (w - 60) / 300;
+     Y = v => h - 35 - v * (h - 45);
+     base = '';
+     for (let v of [0, .25, .5, .75, 1]) base += `<line x1="42" x2="${X(300)}" y1="${Y(v)}" y2="${Y(v)}" stroke="#dce4e7"/><text x="35" y="${Y(v)+4}" text-anchor="end" font-size="11">${v*100}%</text>`;
+     for (let n = 0; n <= 300; n += 50) base += `<text x="${X(n)}" y="${Y(0)+15}" text-anchor="middle" font-size="11">${n}</text>`;
+     base += `<text x="${X(150)}" y="${h-4}" text-anchor="middle" font-size="11">Number of people</text><line x1="42" x2="${X(300)}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="#82949a" stroke-dasharray="5 5"/><path d="${p.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#087f79" stroke-width="2"/>`;
+     base += `<path d="${pair.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#5267a4" stroke-width="2"/>`;
+     base += `<path d="${quad.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#b66b24" stroke-width="2"/>`;
+   }
+
+   function update(n) {
+     n = Math.max(2, Math.min(300, Math.round(n)));
+     $('number').value = $('range').value = n;
+     $('pair').textContent = (100 * pair[n]).toFixed(4) + '%';
+     $('pairs').textContent = (n * (n - 1) / 2).toLocaleString();
+     $('result').textContent = (100 * p[n]).toFixed(4) + '%';
+     $('quad').textContent = (100 * quad[n]).toFixed(4) + '%';
+     $('quads').textContent = (n * (n - 1) * (n - 2) * (n - 3) / 24).toLocaleString();
+     $('triplets').textContent = (n * (n - 1) * (n - 2) / 6).toLocaleString();
+     $('chart').innerHTML = base + `<line x1="${X(n)}" x2="${X(n)}" y1="${Y(1)}" y2="${Y(0)}" stroke="#087f79" stroke-dasharray="4 4"/><circle cx="${X(n)}" cy="${Y(p[n])}" r="4" fill="#087f79" stroke="white" stroke-width="2"/><circle cx="${X(n)}" cy="${Y(pair[n])}" r="4" fill="#5267a4" stroke="white" stroke-width="2"/><circle cx="${X(n)}" cy="${Y(quad[n])}" r="4" fill="#b66b24" stroke="white" stroke-width="2"/>`
+   };
+   $('range').oninput = e => update(+e.target.value);
+   $('number').onchange = e => update(+e.target.value);
+   $('reset').onclick = () => update(73);
+   layout();
+   update(73);
+   new ResizeObserver(() => {
+     layout();
+     update(+$('range').value)
+   }).observe($('chart'));
+  </script>
+ </body>
+</html>
+
