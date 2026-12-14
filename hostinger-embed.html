@@ -1,0 +1,69 @@
+<!-- Paste this entire snippet into a Hostinger Embed code element. -->
+<div data-birthday-embed>
+  <p data-birthday-status role="status">Loading birthday calculator...</p>
+  <iframe
+    title="Birthday paradox calculator"
+    sandbox="allow-scripts"
+    style="display:none;width:100%;height:1200px;border:0;"
+  ></iframe>
+  <p>
+    <a href="https://kennethajensen.github.io/birthday-paradox/" target="_blank" rel="noopener">
+      Open the calculator in a new tab
+    </a>
+  </p>
+</div>
+<script>
+(() => {
+  const container = document.currentScript.previousElementSibling;
+  const frame = container.querySelector('iframe');
+  const status = container.querySelector('[data-birthday-status]');
+  const source = 'https://raw.githubusercontent.com/kennethajensen/birthday-paradox/main/index.html';
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== frame.contentWindow ||
+        event.data?.type !== 'birthday-calculator-height') return;
+    const height = event.data.height;
+    if (Number.isFinite(height) && height > 0) {
+      frame.style.height = Math.min(Math.ceil(height), 10000) + 'px';
+    }
+  });
+
+  async function load() {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(source, {
+        cache: 'no-cache',
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const html = await response.text();
+      const document = new DOMParser().parseFromString(html, 'text/html');
+      const style = document.createElement('style');
+      style.textContent = 'html,body{margin:0;padding:0;}';
+      document.head.appendChild(style);
+      const sizing = document.createElement('script');
+      sizing.textContent = `
+        const reportHeight = () => parent.postMessage({
+          type: 'birthday-calculator-height',
+          height: Math.ceil(document.body.getBoundingClientRect().height)
+        }, '*');
+        new ResizeObserver(reportHeight).observe(document.body);
+        window.addEventListener('load', reportHeight);
+        reportHeight();
+      `;
+      document.body.appendChild(sizing);
+      frame.addEventListener('load', () => { status.hidden = true; }, { once: true });
+      frame.style.display = 'block';
+      frame.srcdoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    } catch (error) {
+      frame.style.display = 'none';
+      status.textContent = 'The calculator could not load. Please use the link below or refresh the page to try again.';
+      console.error('Birthday calculator could not load:', error);
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  load();
+})();
+</script>

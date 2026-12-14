@@ -19,7 +19,7 @@
      --color-coral-dark: #d94b39;
      --color-pair: #4f689e;
      --color-triple: #f86650;
-     --color-quad: #c17a31;
+     --color-quad: #e5b220;
      --font-sans: "Nunito Sans", "Segoe UI", Arial, sans-serif;
      box-sizing: border-box;
      width: 100%;
@@ -45,21 +45,12 @@
 
    .birthday-app .site-hero-inner {
      width: min(1200px, 100%);
-     min-height: 250px;
+     min-height: 160px;
      margin: 0 auto;
-     padding: 48px 24px 52px;
+     padding: 28px 24px;
      display: flex;
      flex-direction: column;
      justify-content: center;
-   }
-
-   .birthday-app .site-hero-eyebrow {
-     margin: 0 0 12px;
-     color: #ff9a88;
-     font-size: 13px;
-     font-weight: 800;
-     letter-spacing: 0.12em;
-     text-transform: uppercase;
    }
 
    .birthday-app .site-hero h1 {
@@ -73,7 +64,7 @@
 
    .birthday-app .site-hero-copy {
      max-width: 660px;
-     margin: 17px 0 0;
+     margin: 12px 0 0;
      color: #ededed;
      font-size: 17px;
    }
@@ -186,7 +177,7 @@
    .birthday-app .insights {
      margin: 20px 0;
      padding: 18px 22px;
-     border-left: 4px solid var(--color-coral);
+     border-radius: 10px;
      background: #e8e9ed;
      color: var(--color-ink);
      font-size: 14px;
@@ -243,8 +234,8 @@
 
    @media (max-width: 640px) {
      .birthday-app .site-hero-inner {
-       min-height: 220px;
-       padding: 40px 20px;
+       min-height: 140px;
+       padding: 24px 20px;
      }
 
      .birthday-app .site-hero-copy {
@@ -313,9 +304,6 @@
   <div class="birthday-app">
   <section aria-labelledby="page-title" class="site-hero">
    <div class="site-hero-inner">
-    <p class="site-hero-eyebrow">
-     Interactive data science tool
-    </p>
     <h1 id="page-title">
      Birthday paradox
     </h1>
@@ -368,8 +356,6 @@
     <strong id="triplets"></strong>
     &nbsp; | &nbsp; Possible quadruplets:
     <strong id="quads"></strong>
-    &nbsp; | &nbsp; 50% thresholds (2 / 3 / 4):
-    <strong id="threshold"></strong>
    </p>
    <button class="button-primary" id="reset">
     Reset to 73 people
@@ -436,9 +422,7 @@
      distinct *= 1 - i / 365;
      pair.push(1 - distinct)
    }
-   const threshold = p.findIndex(v => v >= .5),
-     $ = id => app.querySelector('#' + id);
-   $('threshold').textContent = pair.findIndex(v => v >= .5) + ' / ' + threshold + ' / ' + quad.findIndex(v => v >= .5) + ' people';
+   const $ = id => app.querySelector('#' + id);
    let X, Y, base;
 
    function layout() {
@@ -458,10 +442,10 @@
    function update(n) {
      n = Math.max(2, Math.min(300, Math.round(n)));
      $('number').value = $('range').value = n;
-     $('pair').textContent = (100 * pair[n]).toFixed(4) + '%';
+     $('pair').textContent = Math.min(99.9, 100 * pair[n]).toFixed(1) + '%';
      $('pairs').textContent = (n * (n - 1) / 2).toLocaleString();
-     $('result').textContent = (100 * p[n]).toFixed(4) + '%';
-     $('quad').textContent = (100 * quad[n]).toFixed(4) + '%';
+     $('result').textContent = Math.min(99.9, 100 * p[n]).toFixed(1) + '%';
+     $('quad').textContent = Math.min(99.9, 100 * quad[n]).toFixed(1) + '%';
      $('quads').textContent = (n * (n - 1) * (n - 2) * (n - 3) / 24).toLocaleString();
      $('triplets').textContent = (n * (n - 1) * (n - 2) / 6).toLocaleString();
      $('chart').innerHTML = base + `<line x1="${X(n)}" x2="${X(n)}" y1="${Y(1)}" y2="${Y(0)}" stroke="${colors.axis}" stroke-dasharray="4 4"/><circle cx="${X(n)}" cy="${Y(p[n])}" r="4" fill="${colors.triple}" stroke="white" stroke-width="2"/><circle cx="${X(n)}" cy="${Y(pair[n])}" r="4" fill="${colors.pair}" stroke="white" stroke-width="2"/><circle cx="${X(n)}" cy="${Y(quad[n])}" r="4" fill="${colors.quad}" stroke="white" stroke-width="2"/>`

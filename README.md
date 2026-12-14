@@ -13,12 +13,20 @@ This project was initiated by a question in the CARA Racing Team chat after thre
 - Choose a group size from 2 to 300 people using a slider or number input.
 - Compare the probabilities that at least two, three, or four people share a birthday.
 - See all three probability curves on an interactive chart.
-- View the number of possible pairs, triplets, and quadruplets in the group, along with the group sizes where each birthday-match probability reaches 50%.
+- View the number of possible pairs, triplets, and quadruplets in the group.
 - Reset the calculator to its default of 73 people.
 
 ## Running the calculator
 
 Open [index.html](index.html) in a web browser. The calculator is a standalone HTML file with embedded CSS and JavaScript; no installation, build step, or server is required. All calculations run locally in the browser.
+
+## Embedding in a Hostinger page
+
+1. Open [hostinger-embed.html](hostinger-embed.html) and copy its entire contents.
+2. In the Hostinger Website Builder, add an **Embed code** element to the page and paste the snippet into it.
+3. Give the embed element enough vertical space for the calculator (start with 1,300 pixels), then preview and publish the page. Check the published page on desktop and mobile; Hostinger's surrounding element may need its height adjusted even though the inner calculator resizes automatically.
+
+The snippet fetches `index.html` directly from this repository's `main` branch on GitHub and runs it inside an isolated iframe. Updates pushed to `main` appear on subsequent page loads once GitHub's cache refreshes, without replacing the snippet in Hostinger. A loading message and a link to the GitHub Pages calculator provide a fallback if fetching fails. JavaScript must be enabled.
 
 ## How the calculations work
 
