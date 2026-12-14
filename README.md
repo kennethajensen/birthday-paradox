@@ -26,7 +26,7 @@ Open [index.html](index.html) in a web browser. The calculator is a standalone H
 2. In the Hostinger Website Builder, add an **Embed code** element to the page and paste the snippet into it.
 3. Give the embed element enough vertical space for the calculator (start with 1,300 pixels), then preview and publish the page. Check the published page on desktop and mobile; Hostinger's surrounding element may need its height adjusted even though the inner calculator resizes automatically.
 
-The snippet fetches `index.html` directly from this repository's `main` branch on GitHub and runs it inside an isolated iframe. Updates pushed to `main` appear on subsequent page loads once GitHub's cache refreshes, without replacing the snippet in Hostinger. A loading message and a link to the GitHub Pages calculator provide a fallback if fetching fails. JavaScript must be enabled.
+The snippet fetches `index.html` directly from this repository's `main` branch on GitHub and runs it inside an isolated iframe. Updates pushed to `main` appear on subsequent page loads once GitHub's cache refreshes, without replacing the snippet in Hostinger. A loading message is shown while fetching; if fetching fails, a message asks visitors to refresh the page. JavaScript must be enabled.
 
 ## How the calculations work
 

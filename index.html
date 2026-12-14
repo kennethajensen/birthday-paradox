@@ -439,13 +439,18 @@
      base += `<path d="${quad.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${colors.quad}" stroke-width="2"/>`;
    }
 
+   function formatProbability(probability) {
+     const percentage = 100 * probability;
+     return percentage > 99.9 ? '>99.9%' : percentage.toFixed(1) + '%';
+   }
+
    function update(n) {
      n = Math.max(2, Math.min(300, Math.round(n)));
      $('number').value = $('range').value = n;
-     $('pair').textContent = Math.min(99.9, 100 * pair[n]).toFixed(1) + '%';
+     $('pair').textContent = formatProbability(pair[n]);
      $('pairs').textContent = (n * (n - 1) / 2).toLocaleString();
-     $('result').textContent = Math.min(99.9, 100 * p[n]).toFixed(1) + '%';
-     $('quad').textContent = Math.min(99.9, 100 * quad[n]).toFixed(1) + '%';
+     $('result').textContent = formatProbability(p[n]);
+     $('quad').textContent = formatProbability(quad[n]);
      $('quads').textContent = (n * (n - 1) * (n - 2) * (n - 3) / 24).toLocaleString();
      $('triplets').textContent = (n * (n - 1) * (n - 2) / 6).toLocaleString();
      $('chart').innerHTML = base + `<line x1="${X(n)}" x2="${X(n)}" y1="${Y(1)}" y2="${Y(0)}" stroke="${colors.axis}" stroke-dasharray="4 4"/><circle cx="${X(n)}" cy="${Y(p[n])}" r="4" fill="${colors.triple}" stroke="white" stroke-width="2"/><circle cx="${X(n)}" cy="${Y(pair[n])}" r="4" fill="${colors.pair}" stroke="white" stroke-width="2"/><circle cx="${X(n)}" cy="${Y(quad[n])}" r="4" fill="${colors.quad}" stroke="white" stroke-width="2"/>`
