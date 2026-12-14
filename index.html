@@ -6,176 +6,375 @@
   <title>
    Birthday paradox calculator
   </title>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
   <style>
-   * {
-     box-sizing: border-box
-   }
-
-   body {
-     margin: 0;
-     background: white;
-     color: #18303a;
-     font: 12px/1.3 Nunito, system-ui, sans-serif
-   }
-
-   main {
+   .birthday-app {
+     --color-ink: #242426;
+     --color-charcoal: #303030;
+     --color-paper: #ffffff;
+     --color-canvas: #f2f3f6;
+     --color-muted: #666871;
+     --color-border: #d9dce2;
+     --color-grid: #e3e5e9;
+     --color-coral: #f86650;
+     --color-coral-dark: #d94b39;
+     --color-pair: #4f689e;
+     --color-triple: #f86650;
+     --color-quad: #c17a31;
+     --font-sans: "Nunito Sans", "Segoe UI", Arial, sans-serif;
+     box-sizing: border-box;
      width: 100%;
-     max-width: 800px;
+     color: var(--color-ink);
+     font: 16px/1.55 var(--font-sans);
+   }
+
+   .birthday-app *,
+   .birthday-app *::before,
+   .birthday-app *::after {
+     box-sizing: inherit;
+   }
+
+   .birthday-app :focus-visible {
+     outline: 3px solid var(--color-coral);
+     outline-offset: 3px;
+   }
+
+   .birthday-app .site-hero {
+     background: var(--color-charcoal);
+     color: var(--color-paper);
+   }
+
+   .birthday-app .site-hero-inner {
+     width: min(1200px, 100%);
+     min-height: 250px;
      margin: 0 auto;
-     padding: 8px 12px
+     padding: 48px 24px 52px;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
    }
 
-   h1 {
-     font-size: 19px;
-     margin: 0 0 3px
+   .birthday-app .site-hero-eyebrow {
+     margin: 0 0 12px;
+     color: #ff9a88;
+     font-size: 13px;
+     font-weight: 800;
+     letter-spacing: 0.12em;
+     text-transform: uppercase;
    }
 
-   p {
-     margin: 4px 0
+   .birthday-app .site-hero h1 {
+     max-width: 760px;
+     margin: 0;
+     font-size: clamp(38px, 5vw, 58px);
+     font-weight: 800;
+     letter-spacing: -0.04em;
+     line-height: 1.08;
    }
 
-   input[type=number] {
-     font: inherit;
-     width: 55px;
-     padding: 3px;
-     border: 1px solid #aaa;
-     border-radius: 4px
+   .birthday-app .site-hero-copy {
+     max-width: 660px;
+     margin: 17px 0 0;
+     color: #ededed;
+     font-size: 17px;
    }
 
-   input[type=range] {
-     display: block;
-     width: 100%;
-     margin: 4px 0;
-     accent-color: #087f79
+   .birthday-app .site-shell {
+     width: min(1200px, 100%);
+     margin: 0 auto;
+     padding: 36px 24px 56px;
    }
 
-   main>div {
-     display: grid !important;
-     grid-template-columns: repeat(3, minmax(0, 1fr));
-     gap: 8px !important
+   .birthday-app .app-controls,
+   .birthday-app .chart-panel,
+   .birthday-app .details-panel {
+     border: 1px solid var(--color-border);
+     border-radius: 10px;
+     background: var(--color-paper);
+     box-shadow: 0 8px 24px rgb(29 30 32 / 5%);
    }
 
-   main>div p {
-     margin: 3px 0
+   .birthday-app .app-controls {
+     padding: 22px 24px 18px;
    }
 
-   output {
-     display: block;
-     font-size: 25px;
+   .birthday-app .control-heading {
+     display: flex;
+     align-items: baseline;
+     justify-content: space-between;
+     gap: 16px;
+   }
+
+   .birthday-app .control-heading label {
      font-weight: 700;
-     line-height: 1.1;
-     color: #087f79
    }
 
-   svg {
-     font-family: Nunito, system-ui, sans-serif;
+   .birthday-app input[type="number"] {
+     width: 82px;
+     padding: 7px 9px;
+     border: 1px solid var(--color-border);
+     border-radius: 5px;
+     background: var(--color-paper);
+     color: var(--color-ink);
+     font: inherit;
+     font-variant-numeric: tabular-nums;
+   }
+
+   .birthday-app input[type="range"] {
      display: block;
      width: 100%;
-     height: 233px
+     margin: 16px 0 0;
+     accent-color: var(--color-coral);
+     cursor: pointer;
    }
 
-   button {
-     font: inherit;
-     padding: 4px 8px;
-     background: white;
-     border: 1px solid #aaa;
-     border-radius: 5px;
-     cursor: pointer
+   .birthday-app .metric-grid {
+     display: grid;
+     grid-template-columns: repeat(3, minmax(0, 1fr));
+     gap: 16px;
+     margin: 20px 0;
    }
 
-   details {
-     display: inline-block;
-     margin-left: 8px
+   .birthday-app .metric {
+     min-width: 0;
+     padding: 18px 20px 20px;
+     border: 1px solid var(--color-border);
+     border-top: 4px solid var(--metric-color);
+     border-radius: 8px;
+     background: var(--color-paper);
    }
 
-   details[open] {
+   .birthday-app .metric--pair {
+     --metric-color: var(--color-pair);
+   }
+
+   .birthday-app .metric--triple {
+     --metric-color: var(--color-triple);
+   }
+
+   .birthday-app .metric--quad {
+     --metric-color: var(--color-quad);
+   }
+
+   .birthday-app .metric-label {
+     margin: 0 0 6px;
+     color: var(--color-muted);
+     font-size: 14px;
+     font-weight: 700;
+   }
+
+   .birthday-app .metric output {
      display: block;
-     margin: 4px 0
+     color: var(--metric-color);
+     font-size: clamp(24px, 3vw, 34px);
+     font-weight: 800;
+     font-variant-numeric: tabular-nums;
+     letter-spacing: -0.035em;
+     line-height: 1.15;
    }
 
-   small {
-     font-size: 10px;
-     color: #52636b
+   .birthday-app .chart-panel {
+     padding: 20px 18px 12px;
    }
 
-   @media(max-width:480px) {
-     output {
-       font-size: 19px
+   .birthday-app .chart-panel svg {
+     display: block;
+     width: 100%;
+     height: 340px;
+     font-family: var(--font-sans);
+   }
+
+   .birthday-app .insights {
+     margin: 20px 0;
+     padding: 18px 22px;
+     border-left: 4px solid var(--color-coral);
+     background: #e8e9ed;
+     color: var(--color-ink);
+     font-size: 14px;
+     line-height: 1.8;
+   }
+
+   .birthday-app .insights strong {
+     font-variant-numeric: tabular-nums;
+   }
+
+   .birthday-app .button-primary {
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
+     min-height: 44px;
+     padding: 10px 20px;
+     border: 0;
+     border-radius: 6px;
+     background: var(--color-coral);
+     color: var(--color-paper);
+     font: inherit;
+     font-size: 14px;
+     font-weight: 800;
+     cursor: pointer;
+     transition: background-color 140ms ease, transform 140ms ease;
+   }
+
+   .birthday-app .button-primary:hover {
+     background: var(--color-coral-dark);
+     transform: translateY(-1px);
+   }
+
+   .birthday-app .details-panel {
+     margin-top: 20px;
+     padding: 17px 20px;
+   }
+
+   .birthday-app .details-panel summary {
+     font-weight: 700;
+     cursor: pointer;
+   }
+
+   .birthday-app .details-panel p {
+     margin: 12px 0 0;
+     color: var(--color-muted);
+     font-size: 14px;
+   }
+
+   .birthday-app .app-note {
+     margin: 16px 0 0;
+     color: var(--color-muted);
+     font-size: 12px;
+   }
+
+   @media (max-width: 640px) {
+     .birthday-app .site-hero-inner {
+       min-height: 220px;
+       padding: 40px 20px;
      }
 
-     main>div {
-       gap: 4px !important
+     .birthday-app .site-hero-copy {
+       font-size: 15px;
+     }
+
+     .birthday-app .site-shell {
+       padding: 24px 16px 40px;
+     }
+
+     .birthday-app .metric-grid {
+       gap: 10px;
+     }
+
+     .birthday-app .metric {
+       padding: 14px 12px;
+     }
+
+     .birthday-app .metric-label {
+       font-size: 12px;
+     }
+
+     .birthday-app .metric output {
+       font-size: clamp(19px, 5vw, 26px);
+     }
+
+     .birthday-app .chart-panel {
+       padding: 12px 8px 8px;
+     }
+
+     .birthday-app .chart-panel svg {
+       height: 280px;
      }
    }
 
-   @media(max-width:360px) {
-     main {
-       padding: 6px
+   @media (max-width: 380px) {
+     .birthday-app .site-shell {
+       padding-right: 10px;
+       padding-left: 10px;
      }
 
-     output {
-       font-size: 16px
+     .birthday-app .metric-grid {
+       gap: 7px;
      }
 
-     svg {
-       height: 203px
+     .birthday-app .metric {
+       padding: 12px 8px;
+     }
+
+     .birthday-app .metric output {
+       font-size: 17px;
+     }
+   }
+
+   @media (prefers-reduced-motion: reduce) {
+     .birthday-app *,
+     .birthday-app *::before,
+     .birthday-app *::after {
+       scroll-behavior: auto !important;
+       transition-duration: 0.01ms !important;
      }
    }
   </style>
  </head>
  <body>
-  <main>
-   <h1>
-    Birthday paradox
-   </h1>
-   <p>
-    Probability of at least two, three or four people sharing a birthday.
-   </p>
-   <label for="number">
-    Number of people:
-   </label>
-   <input id="number" max="300" min="2" type="number" value="73"/>
-   <input aria-label="Number of people slider" id="range" max="300" min="2" type="range" value="73"/>
-   <div style="display:flex;gap:32px;flex-wrap:wrap">
-    <p>
-     At least 2 share a birthday
-     <output aria-live="polite" id="pair" style="color:#5267a4">
-     </output>
+  <div class="birthday-app">
+  <section aria-labelledby="page-title" class="site-hero">
+   <div class="site-hero-inner">
+    <p class="site-hero-eyebrow">
+     Interactive data science tool
     </p>
-    <p>
-     At least 3 share a birthday
-     <output aria-live="polite" id="result">
-     </output>
-    </p>
-    <p>
-     At least 4 share a birthday
-     <output aria-live="polite" id="quad" style="color:#b66b24">
-     </output>
+    <h1 id="page-title">
+     Birthday paradox
+    </h1>
+    <p class="site-hero-copy">
+     Explore how quickly shared birthdays become likely as a group grows.
     </p>
    </div>
-   <svg aria-label="Probability versus group size" id="chart" role="img" viewBox="0 0 776 233">
-   </svg>
-   <p>
+  </section>
+  <main class="site-shell">
+   <section aria-label="Calculator controls" class="app-controls">
+    <div class="control-heading">
+     <label for="number">
+      Number of people
+     </label>
+     <input id="number" max="300" min="2" type="number" value="73"/>
+    </div>
+    <input aria-label="Number of people slider" id="range" max="300" min="2" type="range" value="73"/>
+   </section>
+   <section aria-label="Matching birthday probabilities" class="metric-grid">
+    <article class="metric metric--pair">
+     <p class="metric-label">
+      At least 2 share a birthday
+     </p>
+     <output aria-live="polite" id="pair">
+     </output>
+    </article>
+    <article class="metric metric--triple">
+     <p class="metric-label">
+      At least 3 share a birthday
+     </p>
+     <output aria-live="polite" id="result">
+     </output>
+    </article>
+    <article class="metric metric--quad">
+     <p class="metric-label">
+      At least 4 share a birthday
+     </p>
+     <output aria-live="polite" id="quad">
+     </output>
+    </article>
+   </section>
+   <figure aria-label="Birthday match probability chart" class="chart-panel">
+    <svg aria-label="Probability versus group size" id="chart" role="img" viewBox="0 0 776 233">
+    </svg>
+   </figure>
+   <p class="insights">
     Possible pairs:
-    <strong id="pairs">
-    </strong>
+    <strong id="pairs"></strong>
     &nbsp; | &nbsp; Possible triplets:
-    <strong id="triplets">
-    </strong>
+    <strong id="triplets"></strong>
     &nbsp; | &nbsp; Possible quadruplets:
-    <strong id="quads">
-    </strong>
+    <strong id="quads"></strong>
     &nbsp; | &nbsp; 50% thresholds (2 / 3 / 4):
-    <strong id="threshold">
-    </strong>
+    <strong id="threshold"></strong>
    </p>
-   <button id="reset">
+   <button class="button-primary" id="reset">
     Reset to 73 people
    </button>
-   <details>
+   <details class="details-panel">
     <summary>
      How it works
     </summary>
@@ -183,13 +382,21 @@
      For two matching birthdays, the calculator subtracts the probability that all birthdays are distinct from one. For three matching birthdays, the calculator tracks the probability of having k paired birthdays and no triple after each person is added. A new person can occupy an unused day or match a singleton. Matching an existing pair creates a triple and is excluded from the complementary probability. For four matching birthdays, the same method tracks days containing two or three birthdays, excluding any transition that creates a fourth. The result is one minus the sum of the remaining probabilities.
     </p>
    </details>
-   <p>
-    <small>
-     Assumes 365 equally likely birthdays, independent individuals, and no leap days. Each probability includes larger matching groups. Calculations run locally; Nunito loads from Google Fonts when online.
-    </small>
+   <p class="app-note">
+    Assumes 365 equally likely birthdays, independent individuals, and no leap days. Each probability includes larger matching groups. Calculations run locally.
    </p>
   </main>
+  </div>
   <script>
+    const app = document.querySelector('.birthday-app');
+    const palette = getComputedStyle(app);
+    const colors = {
+      pair: palette.getPropertyValue('--color-pair').trim(),
+      triple: palette.getPropertyValue('--color-triple').trim(),
+      quad: palette.getPropertyValue('--color-quad').trim(),
+      grid: palette.getPropertyValue('--color-grid').trim(),
+      axis: palette.getPropertyValue('--color-muted').trim()
+    };
    const p = [0];
    let a = [1];
    for (let i = 0; i < 300; i++) {
@@ -230,7 +437,7 @@
      pair.push(1 - distinct)
    }
    const threshold = p.findIndex(v => v >= .5),
-     $ = id => document.getElementById(id);
+     $ = id => app.querySelector('#' + id);
    $('threshold').textContent = pair.findIndex(v => v >= .5) + ' / ' + threshold + ' / ' + quad.findIndex(v => v >= .5) + ' people';
    let X, Y, base;
 
@@ -241,11 +448,11 @@
      X = n => 42 + n * (w - 60) / 300;
      Y = v => h - 35 - v * (h - 45);
      base = '';
-     for (let v of [0, .25, .5, .75, 1]) base += `<line x1="42" x2="${X(300)}" y1="${Y(v)}" y2="${Y(v)}" stroke="#dce4e7"/><text x="35" y="${Y(v)+4}" text-anchor="end" font-size="11">${v*100}%</text>`;
-     for (let n = 0; n <= 300; n += 50) base += `<text x="${X(n)}" y="${Y(0)+15}" text-anchor="middle" font-size="11">${n}</text>`;
-     base += `<text x="${X(150)}" y="${h-4}" text-anchor="middle" font-size="11">Number of people</text><line x1="42" x2="${X(300)}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="#82949a" stroke-dasharray="5 5"/><path d="${p.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#087f79" stroke-width="2"/>`;
-     base += `<path d="${pair.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#5267a4" stroke-width="2"/>`;
-     base += `<path d="${quad.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#b66b24" stroke-width="2"/>`;
+     for (let v of [0, .25, .5, .75, 1]) base += `<line x1="42" x2="${X(300)}" y1="${Y(v)}" y2="${Y(v)}" stroke="${colors.grid}"/><text x="35" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${colors.axis}">${v*100}%</text>`;
+     for (let n = 0; n <= 300; n += 50) base += `<text x="${X(n)}" y="${Y(0)+15}" text-anchor="middle" font-size="11" fill="${colors.axis}">${n}</text>`;
+     base += `<text x="${X(150)}" y="${h-4}" text-anchor="middle" font-size="11" fill="${colors.axis}">Number of people</text><line x1="42" x2="${X(300)}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="${colors.axis}" stroke-dasharray="5 5"/><path d="${p.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${colors.triple}" stroke-width="2"/>`;
+     base += `<path d="${pair.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${colors.pair}" stroke-width="2"/>`;
+     base += `<path d="${quad.map((v,i)=>(i?'L':'M')+X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${colors.quad}" stroke-width="2"/>`;
    }
 
    function update(n) {
@@ -257,7 +464,7 @@
      $('quad').textContent = (100 * quad[n]).toFixed(4) + '%';
      $('quads').textContent = (n * (n - 1) * (n - 2) * (n - 3) / 24).toLocaleString();
      $('triplets').textContent = (n * (n - 1) * (n - 2) / 6).toLocaleString();
-     $('chart').innerHTML = base + `<line x1="${X(n)}" x2="${X(n)}" y1="${Y(1)}" y2="${Y(0)}" stroke="#087f79" stroke-dasharray="4 4"/><circle cx="${X(n)}" cy="${Y(p[n])}" r="4" fill="#087f79" stroke="white" stroke-width="2"/><circle cx="${X(n)}" cy="${Y(pair[n])}" r="4" fill="#5267a4" stroke="white" stroke-width="2"/><circle cx="${X(n)}" cy="${Y(quad[n])}" r="4" fill="#b66b24" stroke="white" stroke-width="2"/>`
+     $('chart').innerHTML = base + `<line x1="${X(n)}" x2="${X(n)}" y1="${Y(1)}" y2="${Y(0)}" stroke="${colors.axis}" stroke-dasharray="4 4"/><circle cx="${X(n)}" cy="${Y(p[n])}" r="4" fill="${colors.triple}" stroke="white" stroke-width="2"/><circle cx="${X(n)}" cy="${Y(pair[n])}" r="4" fill="${colors.pair}" stroke="white" stroke-width="2"/><circle cx="${X(n)}" cy="${Y(quad[n])}" r="4" fill="${colors.quad}" stroke="white" stroke-width="2"/>`
    };
    $('range').oninput = e => update(+e.target.value);
    $('number').onchange = e => update(+e.target.value);
