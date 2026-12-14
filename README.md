@@ -1,2 +1,3 @@
-# birthday-paradox
-Birthday Paradox Calculator
+# Birthday Paradox Calculator
+
+https://kennethajensen.github.io/birthday-paradox/
